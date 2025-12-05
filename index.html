@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MLV AI Copilot - Your AI co-founder for student entrepreneurship. Join the waitlist.">
+    <title>MLV AI Copilot - Join the Waitlist</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --black: #000000;
+            --dark-green: #0A3622;
+            --emerald: #166534;
+            --light-green: #22c55e;
+            --off-white: #F5F5F5;
+            --muted-gray: #9CA3AF;
+            --dark-bg: #030a06;
+        }
+
+        /* Reset and Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--black);
+            color: var(--off-white);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--light-green);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-follower {
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(22, 101, 52, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--black);
+            background-image: radial-gradient(ellipse at center, rgba(10, 54, 34, 0.15) 0%, transparent 70%);
+            flex-direction: column;
+        }
+
+        #logo-container {
+            width: 280px;
+            height: 280px;
+            cursor: grab;
+            position: relative;
+            z-index: 10;
+            opacity: 1;
+        }
+
+        #logo-container canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            opacity: 1 !important;
+            z-index: 10 !important;
+        }
+
+        #logo-container.grabbing {
+            cursor: grabbing;
+        }
+
+        .hero-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            color: var(--off-white);
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.8s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.2s forwards, float 3s ease-in-out infinite 1.5s;
+        }
+
+        .scroll-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted-gray);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to bottom, var(--emerald), transparent);
+            animation: pulseStrong 2s ease-in-out infinite;
+        }
+
+        /* Content Sections */
+        .content-section {
+            text-align: center;
+            padding: 2rem;
+            min-height: 70vh;
+        }
+
+        .section-accent {
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--dark-green), transparent);
+            margin: 0 auto 2rem;
+        }
+
+        .section-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--emerald);
+            margin-bottom: 2rem;
+        }
+
+        .section-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--off-white);
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .section-subtext {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--muted-gray);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* Reveal Animation - Initial state */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delays for reveal elements */
+        .reveal.delay-1 {
+            transition-delay: 0.15s;
+        }
+
+        .reveal.delay-2 {
+            transition-delay: 0.3s;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 2rem;
+        }
+
+        .photo-collage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .photo-collage img {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+            opacity: 0.38;
+            filter: grayscale(15%) blur(1px);
+            animation: slowDrift 20s ease-in-out infinite;
+        }
+
+        .photo-collage img:nth-child(1) {
+            top: 10%;
+            left: 8%;
+            width: 200px;
+            height: 200px;
+        }
+
+        .photo-collage img:nth-child(2) {
+            top: 15%;
+            right: 12%;
+            width: 240px;
+            height: 240px;
+            animation-delay: 5s;
+        }
+
+        .photo-collage img:nth-child(3) {
+            bottom: 15%;
+            left: 15%;
+            width: 210px;
+            height: 210px;
+            animation-delay: 10s;
+        }
+
+        .photo-collage img:nth-child(4) {
+            bottom: 12%;
+            right: 10%;
+            width: 230px;
+            height: 230px;
+            animation-delay: 15s;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(22, 101, 52, 0.1);
+            border-radius: 4px;
+            backdrop-filter: blur(40px);
+            padding: 4rem;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+            color: var(--off-white);
+        }
+
+        .cta-subtitle {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--muted-gray);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: var(--off-white);
+            background: var(--dark-green);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--emerald);
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            border-top: 1px solid rgba(22, 101, 52, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--muted-gray);
+            background: var(--black);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        footer a {
+            color: var(--muted-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--emerald);
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseStrong {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scaleY(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scaleY(1.15);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes slowDrift {
+            0%, 100% {
+                transform: scale(1) translate(0, 0);
+            }
+            50% {
+                transform: scale(1.05) translate(3px, 3px);
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+
+            .cursor, .cursor-follower {
+                display: none;
+            }
+
+            #logo-container {
+                width: 200px;
+                height: 200px;
+            }
+
+            .cta-content {
+                padding: 2.5rem 1.5rem;
+                margin: 1rem;
+            }
+
+            .photo-collage img {
+                width: 150px !important;
+                height: 150px !important;
+            }
+
+            .photo-collage img:nth-child(1) {
+                top: 5%;
+                left: 5%;
+            }
+
+            .photo-collage img:nth-child(2) {
+                top: 10%;
+                right: 5%;
+            }
+
+            .photo-collage img:nth-child(3) {
+                bottom: 20%;
+                left: 5%;
+            }
+
+            .photo-collage img:nth-child(4) {
+                bottom: 10%;
+                right: 5%;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                gap: 0;
+            }
+
+            footer a {
+                margin: 0 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Section 1: Hero -->
+    <section class="hero">
+        <div id="logo-container"></div>
+        <p class="hero-tagline">Launch your first company.</p>
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Section 2: Problem -->
+    <section class="content-section">
+        <div>
+            <div class="section-accent"></div>
+            <p class="section-label reveal">THE PROBLEM</p>
+            <h2 class="section-headline reveal delay-1">Ideas die in isolation.</h2>
+            <p class="section-subtext reveal delay-2">Most student startups fail because they don't know where to start—and there's no one holding them accountable.</p>
+        </div>
+    </section>
+
+    <!-- Section 3: Solution -->
+    <section class="content-section">
+        <div>
+            <div class="section-accent"></div>
+            <p class="section-label reveal">THE SOLUTION</p>
+            <h2 class="section-headline reveal delay-1">Your AI co-founder.</h2>
+            <p class="section-subtext reveal delay-2">24/7 mentorship. Structured milestones. A community that won't let you quit.</p>
+        </div>
+    </section>
+
+    <!-- Section 4: Proof -->
+    <section class="content-section">
+        <div>
+            <div class="section-accent"></div>
+            <p class="section-label reveal">THE PROOF</p>
+            <h2 class="section-headline reveal delay-1">1,800+ students. 3 years.<br>Real launches.</h2>
+            <p class="section-subtext reveal delay-2">Now available as an AI-powered experience.</p>
+        </div>
+    </section>
+
+    <!-- Section 5: CTA / Waitlist -->
+    <section class="cta-section">
+        <div class="photo-collage">
+            <img src="assets/images/cohort-1.jpg" alt="MLV Cohort" loading="lazy">
+            <img src="assets/images/cohort-2.jpg" alt="MLV Cohort" loading="lazy">
+            <img src="assets/images/cohort-3.jpg" alt="MLV Cohort" loading="lazy">
+            <img src="assets/images/cohort-4.jpg" alt="MLV Cohort" loading="lazy">
+        </div>
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Join the waitlist</h2>
+            <p class="cta-subtitle">Be first to access the future of student entrepreneurship.</p>
+            <a href="https://tally.so/r/gDaDrN" class="cta-button" target="_blank" rel="noopener noreferrer">Get Early Access</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>&copy; MLV 2025</div>
+        <div class="footer-links">
+            <a href="https://instagram.com/dylanventures_" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://mlvignite.com" target="_blank" rel="noopener noreferrer">Apply to Ignite</a>
+        </div>
+    </footer>
+
+    <!-- Three.js -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <!-- Main JavaScript -->
+    <script>
+        console.log('=== MLV WEBSITE INITIALIZATION ===');
+
+        // Custom Cursor
+        const isTouchDevice = 'ontouchstart' in window;
+
+        if (!isTouchDevice) {
+            const cursor = document.querySelector('.cursor');
+            const follower = document.querySelector('.cursor-follower');
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                follower.style.left = e.clientX + 'px';
+                follower.style.top = e.clientY + 'px';
+            });
+        } else {
+            document.body.style.cursor = 'auto';
+        }
+
+        // 3D Logo Setup with Comprehensive Debugging
+        console.log('=== 3D LOGO SETUP START ===');
+
+        const container = document.getElementById('logo-container');
+        console.log('Container element:', container);
+        console.log('Container dimensions:', container.offsetWidth, 'x', container.offsetHeight);
+        console.log('Container computed style:', window.getComputedStyle(container).display);
+
+        // Check if Three.js loaded
+        console.log('THREE.js loaded:', typeof THREE !== 'undefined');
+        console.log('GLTFLoader available:', typeof THREE.GLTFLoader !== 'undefined');
+
+        if (typeof THREE === 'undefined') {
+            console.error('THREE.js failed to load!');
+        }
+
+        const scene = new THREE.Scene();
+        console.log('Scene created:', scene);
+
+        const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1000);
+        camera.position.set(0, 0, 5);
+        camera.lookAt(0, 0, 0);
+        console.log('Camera created. Position:', camera.position);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.offsetWidth, container.offsetHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setClearColor(0x000000, 0);
+        console.log('Renderer created. Size:', renderer.domElement.width, 'x', renderer.domElement.height);
+
+        container.appendChild(renderer.domElement);
+        console.log('Canvas appended to container');
+        console.log('Canvas in DOM:', document.contains(renderer.domElement));
+        console.log('Canvas dimensions:', renderer.domElement.width, 'x', renderer.domElement.height);
+
+        // Enhanced Lighting - Very bright to match cube visibility
+        const ambientLight = new THREE.AmbientLight(0xffffff, 2.0);
+        scene.add(ambientLight);
+        console.log('Ambient light added (intensity: 2.0)');
+
+        const directionalLight1 = new THREE.DirectionalLight(0xffffff, 2.5);
+        directionalLight1.position.set(5, 5, 5);
+        scene.add(directionalLight1);
+        console.log('Directional light 1 added (top-right)');
+
+        const directionalLight2 = new THREE.DirectionalLight(0xffffff, 1.5);
+        directionalLight2.position.set(-5, -5, 5);
+        scene.add(directionalLight2);
+        console.log('Directional light 2 added (bottom-left)');
+
+        const frontLight = new THREE.DirectionalLight(0xffffff, 1.8);
+        frontLight.position.set(0, 0, 5);
+        scene.add(frontLight);
+        console.log('Front light added (facing viewer)');
+
+        const backLight = new THREE.DirectionalLight(0x22c55e, 1.0);
+        backLight.position.set(0, 0, -5);
+        scene.add(backLight);
+        console.log('Back light added (green accent)');
+
+        console.log('All lights added to scene - total intensity very high');
+
+        // Load GLB Model
+        let model;
+        let spinGroup;  // Outer group for Y-axis turntable rotation
+        let orientGroup;  // Inner group for X-axis orientation
+        let autoRotate = true;
+        let isDragging = false;
+        let previousMouseX = 0;
+        let previousMouseY = 0;
+        let momentum = 0;
+        let targetRotationY = 0;
+        let targetRotationX = 0;  // For vertical tilt control
+
+        const loader = new THREE.GLTFLoader();
+
+        // Try multiple paths
+        const modelPaths = [
+            'assets/models/mlv-logo.glb',
+            './assets/models/mlv-logo.glb',
+            '/assets/models/mlv-logo.glb'
+        ];
+
+        let pathIndex = 0;
+
+        function tryLoadModel(path) {
+            console.log(`\n=== ATTEMPTING TO LOAD MODEL: ${path} ===`);
+
+            loader.load(
+                path,
+                // onLoad
+                function(gltf) {
+                    console.log('✓ MODEL LOADED SUCCESSFULLY!');
+                    console.log('GLTF object:', gltf);
+                    console.log('Scene:', gltf.scene);
+
+                    model = gltf.scene;
+
+                    // Step 1: Reset model position
+                    model.position.set(0, 0, 0);
+                    console.log('Model position reset to origin');
+
+                    // Step 2: Calculate bounding box and center
+                    const box = new THREE.Box3().setFromObject(model);
+                    const center = box.getCenter(new THREE.Vector3());
+                    const size = box.getSize(new THREE.Vector3());
+
+                    console.log('Model bounding box:');
+                    console.log('  Size:', size.x, size.y, size.z);
+                    console.log('  Center:', center.x, center.y, center.z);
+
+                    // Step 3: Offset model position to center its pivot point
+                    model.position.set(-center.x, -center.y, -center.z);
+                    console.log('Model centered - pivot at geometric center');
+
+                    // Step 4: Scale the model to fit container
+                    const maxDim = Math.max(size.x, size.y, size.z);
+                    const scale = 1.8 / maxDim;
+                    model.scale.multiplyScalar(scale);
+                    console.log('Model scaled by:', scale);
+
+                    // Log materials (keeping original GLB materials)
+                    let meshCount = 0;
+                    model.traverse((child) => {
+                        if (child.isMesh) {
+                            meshCount++;
+                            console.log(`  Mesh ${meshCount}: ${child.name || 'unnamed'}`);
+                        }
+                    });
+                    console.log(`Total meshes: ${meshCount} - using original GLB materials`);
+
+                    // Step 5: Create nested group structure
+                    // Inner group: holds model and applies X rotation to face viewer
+                    orientGroup = new THREE.Group();
+                    orientGroup.add(model);
+                    orientGroup.rotation.x = Math.PI / 2;
+                    console.log('Orient group created with X rotation (faces viewer)');
+
+                    // Outer group: spins on Y-axis for turntable effect
+                    spinGroup = new THREE.Group();
+                    spinGroup.add(orientGroup);
+                    scene.add(spinGroup);
+                    console.log('✓ Nested group structure complete!');
+                    console.log('  - model (centered) → orientGroup (X rotated) → spinGroup (Y spinning)');
+                    console.log('Scene children count:', scene.children.length);
+                },
+                // onProgress
+                function(xhr) {
+                    const percent = xhr.total > 0 ? (xhr.loaded / xhr.total * 100).toFixed(2) : 0;
+                    console.log(`Loading progress: ${percent}% (${xhr.loaded} / ${xhr.total} bytes)`);
+                },
+                // onError
+                function(error) {
+                    console.error(`✗ ERROR LOADING MODEL FROM: ${path}`);
+                    console.error('Error object:', error);
+                    console.error('Error message:', error.message);
+                    console.error('Error stack:', error.stack);
+
+                    // Try next path
+                    pathIndex++;
+                    if (pathIndex < modelPaths.length) {
+                        console.log(`Trying next path (${pathIndex + 1}/${modelPaths.length})...`);
+                        setTimeout(() => tryLoadModel(modelPaths[pathIndex]), 100);
+                    } else {
+                        console.error('All paths failed. Using fallback cube.');
+                        console.error('Please check:');
+                        console.error('1. File exists at: assets/models/mlv-logo.glb');
+                        console.error('2. File is a valid GLB format');
+                        console.error('3. Server MIME type for .glb files');
+                    }
+                }
+            );
+        }
+
+        // Start loading
+        tryLoadModel(modelPaths[pathIndex]);
+
+        // Mouse Interaction (Desktop Only)
+        if (!isTouchDevice) {
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                autoRotate = false;
+                previousMouseX = e.clientX;
+                previousMouseY = e.clientY;
+                container.classList.add('grabbing');
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging && spinGroup) {
+                    // Horizontal drag (left/right) - controls Y-axis spin with momentum
+                    const deltaX = e.clientX - previousMouseX;
+                    momentum = deltaX * 0.01;
+                    targetRotationY += momentum;
+                    previousMouseX = e.clientX;
+
+                    // Vertical drag (up/down) - controls X-axis tilt, no momentum
+                    const deltaY = e.clientY - previousMouseY;
+                    targetRotationX -= deltaY * 0.005;  // Negative so drag up tilts up
+
+                    // Clamp X rotation between -0.5 and 0.5 radians (~-30° to +30°)
+                    targetRotationX = Math.max(-0.5, Math.min(0.5, targetRotationX));
+
+                    previousMouseY = e.clientY;
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    container.classList.remove('grabbing');
+                }
+            });
+        }
+
+        // Animation Loop
+        let frameCount = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            frameCount++;
+
+            // Log status every 3 seconds
+            if (frameCount % 180 === 0) {
+                console.log(`Frame ${frameCount}: Rendering... Spin group loaded: ${!!spinGroup}`);
+            }
+
+            if (spinGroup) {
+                // Y-axis rotation (horizontal spin - turntable effect)
+                // Hierarchy: model (centered) → orientGroup (X rotated) → spinGroup (Y spinning + X tilt)
+                if (autoRotate) {
+                    spinGroup.rotation.y += 0.003;
+                } else if (!isDragging) {
+                    // Apply momentum to Y-axis only
+                    if (Math.abs(momentum) > 0.001) {
+                        targetRotationY += momentum;
+                        momentum *= 0.95;
+                    } else {
+                        autoRotate = true;
+                    }
+                }
+
+                // Smooth Y-axis rotation (horizontal spin)
+                if (!autoRotate) {
+                    spinGroup.rotation.y += (targetRotationY - spinGroup.rotation.y) * 0.05;
+                }
+
+                // X-axis rotation (vertical tilt - direct control, no momentum)
+                // Apply targetRotationX directly with smooth interpolation
+                spinGroup.rotation.x += (targetRotationX - spinGroup.rotation.x) * 0.1;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        console.log('Starting animation loop...');
+        animate();
+
+        // Responsive resize
+        window.addEventListener('resize', () => {
+            const width = container.offsetWidth;
+            const height = container.offsetHeight;
+            renderer.setSize(width, height);
+            console.log('Resized to:', width, 'x', height);
+        });
+
+        // Intersection Observer for Scroll Reveals
+        console.log('\n=== SETTING UP INTERSECTION OBSERVER ===');
+
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    console.log('Element revealed:', entry.target.className);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all reveal elements
+        const reveals = document.querySelectorAll('.reveal');
+        console.log(`Found ${reveals.length} elements to observe`);
+
+        reveals.forEach(el => {
+            observer.observe(el);
+        });
+
+        console.log('=== INITIALIZATION COMPLETE ===\n');
+    </script>
+</body>
+</html>
